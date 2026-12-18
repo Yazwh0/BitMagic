@@ -133,7 +133,7 @@ jobs:
           copy-item 'BitMagic.TemplateEngine\BitMagic.TemplateEngine.Runner\bin\Release\net10.0\*.*' -Destination 'BitMagic.X16Debugger\X16D\bin\Release\net10.0\TemplateEngine' -Recurse -Force
 
       - name: Build X16M
-        run: dotnet build 'BitMagic.X16MCP/X16M/X16M.csproj' /p:configuration=Release /p:Version=${{ needs.version.outputs.nuget-version }} --nologo
+        run: dotnet build 'BitMagic.X16MCP/X16M/X16M.csproj' /p:configuration=Release /p:Version=${{ needs.version.outputs.nuget-version }} /p:X16MUpdateChannel=${{ github.ref == 'refs/heads/main' && 'stable' || 'prerelease' }} --nologo
 
       # Bundles the just-built Debugger next to X16M (under x16d/) so X16M finds it with no
       # configuration needed - see X16M's Program.cs connection resolution order.
@@ -274,7 +274,7 @@ jobs:
           cp BitMagic.X16Emulator/X16Emulator/EmulatorCoreLinux/EmulatorCore.so BitMagic.X16Debugger/X16D/bin/Release/net10.0/.
 
       - name: Build X16M
-        run: dotnet build 'BitMagic.X16MCP/X16M/X16M.csproj' /p:configuration=Release /p:Version=${{ needs.version.outputs.nuget-version }} --nologo
+        run: dotnet build 'BitMagic.X16MCP/X16M/X16M.csproj' /p:configuration=Release /p:Version=${{ needs.version.outputs.nuget-version }} /p:X16MUpdateChannel=${{ github.ref == 'refs/heads/main' && 'stable' || 'prerelease' }} --nologo
 
       # Bundles the just-built Debugger next to X16M (under x16d/) so X16M finds it with no
       # configuration needed - see X16M's Program.cs connection resolution order.
@@ -452,7 +452,7 @@ jobs:
           tar -xzf BitMagic-TheDebugger.Linux.tar.gz -C BitMagic.X16MCP/x16d-linux-x64
 
       - name: Pack X16M
-        run: dotnet pack 'BitMagic.X16MCP/X16M/X16M.csproj' -c Release -o nupkgs /p:Version=${{ needs.version.outputs.nuget-version }}
+        run: dotnet pack 'BitMagic.X16MCP/X16M/X16M.csproj' -c Release -o nupkgs /p:Version=${{ needs.version.outputs.nuget-version }} /p:X16MUpdateChannel=${{ github.ref == 'refs/heads/main' && 'stable' || 'prerelease' }}
 
       # X16E's managed code is platform neutral, the natives come in via BitMagic.X16Emulator.csproj's
       # <Content> items, which pick up the other platform's builds when they exist. Stage both
